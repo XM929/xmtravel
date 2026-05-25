@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel App - Nature Explorer</title>
+    <!-- 使用稳定的Tailwind CSS CDN链接 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 使用稳定的Font Awesome CDN链接 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        accent: '#84cc16',
+                        cream: '#f8f5f0',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'xl': '12px',
+                        '2xl': '16px',
+                        '3xl': '20px',
+                        '4xl': '24px',
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px rgba(0, 0, 0, 0.08)',
+                        'card': '0 8px 30px rgba(0, 0, 0, 0.06)',
+                    }
+                },
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .glass {
+                background: rgba(255, 255, 255, 0.7);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .page-transition {
+                transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+            }
+            .page-hidden {
+                opacity: 0;
+                transform: translateX(20px);
+                pointer-events: none;
+                position: absolute;
+            }
+        }
+    </style>
+</head>
+<body class="bg-cream font-sans text-gray-800 min-h-screen">
+    <!-- 手机容器 - 模拟手机屏幕 -->
+    <div class="max-w-[390px] mx-auto bg-white rounded-[40px] shadow-2xl overflow-hidden relative h-[844px]">
+        <!-- 状态栏 -->
+        <div class="h-12 px-6 flex items-center justify-between bg-transparent relative z-10">
+            <span class="text-sm font-medium">9:41</span>
+            <div class="flex items-center gap-1">
+                <i class="fa fa-signal text-xs"></i>
+                <i class="fa fa-wifi text-xs"></i>
+                <i class="fa fa-battery-full text-xs"></i>
+            </div>
+        </div>
+
+        <!-- 页面内容容器 -->
+        <div class="h-[calc(100%-88px)] overflow-y-auto scrollbar-hide px-5 pb-4 relative">
+            <!-- 首页 -->
+            <div id="home-page" class="page page-transition">
+                <!-- 头部问候 -->
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h1 class="text-[28px] font-bold">Hi, Morgan <span class="text-2xl">👋</span></h1>
+                        <p class="text-gray-500">Explore the world with us</p>
+                    </div>
+                    <div class="glass rounded-full p-3 shadow-soft">
+                        <div class="flex items-center gap-2">
+                            <i class="fa fa-sun-o text-yellow-500"></i>
+                            <span class="font-medium">15°C</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 活动类型标签 -->
+                <div class="flex gap-3 mb-8 overflow-x-auto scrollbar-hide">
+                    <button class="bg-primary-800 text-white px-4 py-2.5 rounded-full flex items-center gap-2 whitespace-nowrap">
+                        <i class="fa fa-male"></i> Hiking
+                    </button>
+                    <button class="bg-primary-100 text-primary-800 px-4 py-2.5 rounded-full flex items-center gap-2 whitespace-nowrap">
+                        <i class="fa fa-ship"></i> Kayaking
+                    </button>
+                    <button class="bg-primary-100 text-primary-800 px-4 py-2.5 rounded-full flex items-center gap-2 whitespace-nowrap">
+                        <i class="fa fa-bicycle"></i> Biking
+                    </button>
+                </div>
+
+                <!-- 特色旅行卡片 -->
+                <div class="relative mb-8">
+                    <div class="bg-gradient-to-br from-primary-100 to-primary-200 rounded-3xl p-6 overflow-hidden">
+                        <div class="absolute -right-10 -top-5 w-48 h-48 rounded-full bg-primary-300/30 blur-3xl"></div>
+                        <div class="relative z-10">
+                            <div class="flex items-center gap-2 mb-2">
+                                <img src="https://picsum.photos/id/10/30/20" alt="Norway" class="w-5 h-4 rounded object-cover">
+                                <span class="text-sm font-medium">NORWAY</span>
+                            </div>
+                            <h2 class="text-[32px] font-bold mb-4">Nature<br>Power</h2>
+                            
+                            <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-4 mb-4">
+                                <h3 class="font-bold text-lg mb-1">The Sounds of Nature</h3>
+                                <p class="text-sm text-gray-600 mb-3">A real adventure where nature reveals its grandeur and beauty in its purest form.</p>
+                                <div class="flex items-center gap-4 text-sm text-gray-600 mb-4">
+                                    <div class="flex items-center gap-1">
+                                        <i class="fa fa-calendar-o"></i>
+                                        <span>7 days</span>
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <i class="fa fa-road"></i>
+                                        <span>10 km</span>
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <i class="fa fa-star text-yellow-500"></i>
+                                        <span>8/10</span>
+                                    </div>
+                                </div>
+                                <button class="w-full bg-primary-800 text-white py-3 rounded-xl font-medium hover:bg-primary-700 transition-colors">
+                                    Start Trip
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <img src="https://picsum.photos/id/15/300/200" alt="Forest" class="absolute top-16 right-4 w-32 h-32 object-cover rounded-2xl shadow-lg opacity-90">
+                </div>
+
+                <!-- 热门目的地 -->
+                <div class="mb-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-bold">Popular Destinations</h2>
+                        <button class="text-primary-600 text-sm font-medium">See All</button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- 目的地卡片 1 -->
+                        <div class="bg-white rounded-2xl shadow-card overflow-hidden cursor-pointer" onclick="showPage('hotel-page')">
+                            <div class="relative">
+                                <img src="https://picsum.photos/id/29/400/200" alt="Tyrolean Alps" class="w-full h-40 object-cover">
+                                <div class="absolute top-3 right-3 glass rounded-full p-2">
+                                    <i class="fa fa-star text-yellow-500"></i>
+                                </div>
+                                <div class="absolute top-3 left-3 glass rounded-full px-3 py-1 flex items-center gap-1">
+                                    <i class="fa fa-sun-o text-yellow-500 text-xs"></i>
+                                    <span class="text-xs font-medium">15°C</span>
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <img src="https://picsum.photos/id/20/30/20" alt="Austria" class="w-5 h-4 rounded object-cover">
+                                    <span class="text-sm font-medium">AUSTRIA</span>
+                                </div>
+                                <h3 class="font-bold text-lg mb-3">Discovering the Magic of Austrian Mountains</h3>
+                                <div class="flex items-center gap-4 text-sm text-gray-600 mb-4">
+                                    <div class="flex items-center gap-1">
+                                        <i class="fa fa-calendar-o"></i>
+                                        <span>27/03 - 7/04</span>
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <i class="fa fa-road"></i>
+                                        <span>10 km</span>
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <i class="fa fa-star text-yellow-500"></i>
+                                        <span>8/10</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- 酒店信息 -->
+                                <div class="flex gap-3">
+                                    <img src="https://picsum.photos/id/164/80/80" alt="Hotel" class="w-16 h-16 rounded-xl object-cover">
+                                    <div>
+                                        <h4 class="font-medium">Lenas Donau Hotel</h4>
+                                        <p class="text-xs text-gray-500 mb-1">22nd district Donaustadt, Vienna</p>
+                                        <div class="flex items-center gap-1 text-xs">
+                                            <i class="fa fa-star text-yellow-500"></i>
+                                            <span>74 (Reviews)</span>
+                                        </div>
+                                        <p class="font-bold text-primary-800">$89.00 / night</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 目的地卡片 2 -->
+                        <div class="bg-white rounded-2xl shadow-card overflow-hidden">
+                            <div class="relative">
+                                <img src="https://picsum.photos/id/1036/400/200" alt="Norway Forests" class="w-full h-40 object-cover">
+                                <div class="absolute top-3 right-3 glass rounded-full p-2">
+                                    <i class="fa fa-star-o text-white"></i>
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <img src="https://picsum.photos/id/10/30/20" alt="Norway" class="w-5 h-4 rounded object-cover">
+                                    <span class="text-sm font-medium">NORWAY</span>
+                                </div>
+                                <h3 class="font-bold text-lg mb-3">Heart of Norway's Majestic Forests</h3>
+                                <div class="flex items-center gap-4 text-sm text-gray-600">
+                                    <div class="flex items-center gap-1">
+                                        <i class="fa fa-calendar-o"></i>
+                                        <span>10 days</span>
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <i class="fa fa-road"></i>
+                                        <span>10 km</span>
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <i class="fa fa-star text-yellow-500"></i>
+                                        <span>8/10</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 酒店详情页 (默认隐藏) -->
+            <div id="hotel-page" class="page page-transition page-hidden">
+                <div class="relative -mx-5 mb-6">
+                    <img src="https://picsum.photos/id/164/400/300" alt="Hotel Room" class="w-full h-64 object-cover">
+                    <button onclick="showPage('home-page')" class="absolute top-4 left-4 glass rounded-full w-10 h-10 flex items-center justify-center">
+                        <i class="fa fa-arrow-left"></i>
+                    </button>
+                    <button class="absolute top-4 right-4 glass rounded-full w-10 h-10 flex items-center justify-center">
+                        <i class="fa fa-share-alt"></i>
+                    </button>
+                    <button class="absolute top-4 right-16 glass rounded-full w-10 h-10 flex items-center justify-center">
+                        <i class="fa fa-heart-o"></i>
+                    </button>
+                    <div class="absolute bottom-4 right-4 bg-black/70 text-white rounded-full w-12 h-12 flex items-center justify-center">
+                        <i class="fa fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <h1 class="text-[28px] font-bold mb-1">Lenas Donau Hotel</h1>
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-gray-500">72k Reviews</span>
+                        <div class="w-2 h-2 rounded-full bg-gray-300"></div>
+                        <div class="flex">
+                            <i class="fa fa-star text-yellow-500"></i>
+                            <i class="fa fa-star text-yellow-500"></i>
+                            <i class="fa fa-star text-yellow-500"></i>
+                            <i class="fa fa-star text-yellow-500"></i>
+                            <i class="fa fa-star-half-o text-yellow-500"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fa fa-map-marker text-primary-600"></i>
+                        <span class="font-medium">TYROLEAN ALPS</span>
+                    </div>
+                    
+                    <h2 class="text-2xl font-bold mb-4">Donau Elegance</h2>
+                    
+                    <div class="flex gap-4 mb-6">
+                        <div class="flex items-center gap-2 bg-primary-100 px-3 py-2 rounded-xl">
+                            <i class="fa fa-map-marker text-primary-700"></i>
+                            <span>1km to centre</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-primary-100 px-3 py-2 rounded-xl">
+                            <i class="fa fa-users text-primary-700"></i>
+                            <span>2</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-primary-100 px-3 py-2 rounded-xl">
+                            <i class="fa fa-calendar text-primary-700"></i>
+                            <span>10 days</span>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-3 gap-3 mb-6">
+                        <div class="bg-primary-100 rounded-xl p-3 text-center">
+                            <i class="fa fa-bed text-primary-700 mb-1"></i>
+                            <p class="text-sm">1 king bed</p>
+                        </div>
+                        <div class="bg-primary-100 rounded-xl p-3 text-center">
+                            <i class="fa fa-wifi text-primary-700 mb-1"></i>
+                            <p class="text-sm">Free wi-fi</p>
+                        </div>
+                        <div class="bg-primary-100 rounded-xl p-3 text-center">
+                            <i class="fa fa-television text-primary-700 mb-1"></i>
+                            <p class="text-sm">TV</p>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-600 mb-6">
+                        Experience luxury in the heart of the Tyrolean Alps with stunning mountain views, 
+                        world-class amenities, and exceptional service. Perfect for your nature adventure.
+                    </p>
+                </div>
+                
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-gray-500">From</p>
+                        <p class="text-2xl font-bold">$80<span class="text-base font-normal">/night</span></p>
+                    </div>
+                    <button class="bg-accent text-white px-8 py-3 rounded-xl font-medium hover:bg-accent/90 transition-colors">
+                        Book Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- 机票预订页 (默认隐藏) -->
+            <div id="flight-page" class="page page-transition page-hidden">
+                <div class="flex items-center mb-6">
+                    <button onclick="showPage('home-page')" class="mr-4 glass rounded-full w-10 h-10 flex items-center justify-center">
+                        <i class="fa fa-arrow-left"></i>
+                    </button>
+                    <h1 class="text-xl font-bold">Book Your Flight</h1>
+                </div>
+                
+                <div class="flex mb-6">
+                    <button class="bg-primary-800 text-white px-6 py-2 rounded-l-full font-medium">One way</button>
+                    <button class="bg-gray-100 text-gray-700 px-6 py-2 rounded-r-full font-medium">Round trip</button>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-card p-4 mb-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="text-center">
+                            <p class="text-sm text-gray-500">USA</p>
+                            <p class="font-bold">Chicago</p>
+                        </div>
+                        <div class="bg-primary-800 rounded-full w-8 h-8 flex items-center justify-center">
+                            <i class="fa fa-exchange text-white"></i>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-sm text-gray-500">SZG</p>
+                            <p class="font-bold">Salzburg</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-3 mb-4">
+                        <button class="bg-primary-800 text-white px-4 py-2 rounded-lg flex items-center gap-2 flex-1 justify-center">
+                            <i class="fa fa-search"></i> Search Flights
+                        </button>
+                        <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg flex items-center gap-2">
+                            <i class="fa fa-sliders"></i> Filter
+                        </button>
+                    </div>
+                    
+                    <div class="flex gap-3 mb-4">
+                        <button class="bg-gray-100 text-gray-700 px-3 py-2 rounded-lg flex items-center gap-2">
+                            <i class="fa fa-calendar"></i> Today
+                        </button>
+                        <button class="bg-gray-100 text-gray-700 px-3 py-2 rounded-lg">February, 2025</button>
+                        <button class="bg-gray-100 text-gray-700 px-3 py-2 rounded-lg flex items-center gap-2">
+                            <i class="fa fa-star text-yellow-500"></i> 8/10
+                        </button>
+                    </div>
+                    
+                    <!-- 日期选择 -->
+                    <div class="flex justify-between mb-4">
+                        <button class="w-10 h-10 rounded-full flex flex-col items-center justify-center text-gray-500">
+                            <span class="text-xs">S</span>
+                            <span>13</span>
+                        </button>
+                        <button class="w-10 h-10 rounded-full flex flex-col items-center justify-center bg-accent text-white">
+                            <span class="text-xs">M</span>
+                            <span>14</span>
+                        </button>
+                        <button class="w-10 h-10 rounded-full flex flex-col items-center justify-center text-gray-500">
+                            <span class="text-xs">T</span>
+                            <span>15</span>
+                        </button>
+                        <button class="w-10 h-10 rounded-full flex flex-col items-center justify-center text-gray-500">
+                            <span class="text-xs">W</span>
+                            <span>16</span>
+                        </button>
+                        <button class="w-10 h-10 rounded-full flex flex-col items-center justify-center text-gray-500">
+                            <span class="text-xs">T</span>
+                            <span>17</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold">14 Tickets found</h2>
+                    <button class="bg-gray-100 text-gray-700 p-2 rounded-lg">
+                        <i class="fa fa-sort"></i>
+                    </button>
+                </div>
+                
+                <!-- 机票卡片 -->
+                <div class="bg-white rounded-2xl shadow-card overflow-hidden mb-4">
+                    <div class="flex">
+                        <div class="bg-accent text-white p-4 flex flex-col items-center justify-center">
+                            <i class="fa fa-plane text-2xl mb-2"></i>
+                            <span class="text-sm font-bold">AIRLINES</span>
+                        </div>
+                        <div class="p-4 flex-1">
+                            <div class="flex justify-between items-center mb-3">
+                                <div>
+                                    <p class="text-sm text-gray-500">USA</p>
+                                    <p class="font-bold">Chicago</p>
+                                </div>
+                                <i class="fa fa-long-arrow-right text-primary-600"></i>
+                                <div>
+                                    <p class="text-sm text-gray-500">SZG</p>
+                                    <p class="font-bold">Salzburg</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between mb-3">
+                                <div>
+                                    <p class="font-medium">4:30pm</p>
+                                    <p class="text-xs text-gray-500">Sun, 2 Feb</p>
+                                </div>
+                                <div>
+                                    <p class="font-medium">2:30am</p>
+                                    <p class="text-xs text-gray-500">Mon, 2 Feb</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-3 flex-wrap">
+                                <div class="bg-accent/20 text-accent px-2 py-1 rounded text-xs">
+                                    Seats: 18B, 19A
+                                </div>
+                                <div class="bg-accent/20 text-accent px-2 py-1 rounded text-xs">
+                                    Terminal Y4
+                                </div>
+                                <div class="bg-accent/20 text-accent px-2 py-1 rounded text-xs">
+                                    Gate 8
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 p-4 flex justify-between items-center">
+                        <div>
+                            <p class="text-gray-500 text-sm">Price per person</p>
+                            <p class="text-xl font-bold">$349</p>
+                        </div>
+                        <button class="bg-primary-800 text-white px-6 py-2 rounded-lg font-medium hover:bg-primary-700 transition-colors">
+                            Select
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部导航栏 -->
+        <div class="absolute bottom-0 left-0 right-0 h-[72px] bg-white border-t border-gray-100 flex justify-around items-center px-6">
+            <button onclick="showPage('home-page')" class="nav-item flex flex-col items-center text-primary-800">
+                <i class="fa fa-home text-xl mb-1"></i>
+                <span class="text-xs">Home</span>
+            </button>
+            <button onclick="showPage('flight-page')" class="nav-item flex flex-col items-center text-gray-400">
+                <i class="fa fa-plane text-xl mb-1"></i>
+                <span class="text-xs">Flights</span>
+            </button>
+            <button class="nav-item flex flex-col items-center text-gray-400">
+                <i class="fa fa-compass text-xl mb-1"></i>
+                <span class="text-xs">Explore</span>
+            </button>
+            <button class="nav-item flex flex-col items-center text-gray-400">
+                <i class="fa fa-calendar text-xl mb-1"></i>
+                <span class="text-xs">Trips</span>
+            </button>
+            <button class="nav-item flex flex-col items-center text-gray-400">
+                <i class="fa fa-user text-xl mb-1"></i>
+                <span class="text-xs">Profile</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 页面切换功能
+        function showPage(pageId) {
+            // 隐藏所有页面
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.add('page-hidden');
+            });
+            
+            // 显示选中的页面
+            const selectedPage = document.getElementById(pageId);
+            selectedPage.classList.remove('page-hidden');
+            
+            // 更新底部导航状态
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('text-primary-800');
+                item.classList.add('text-gray-400');
+            });
+            
+            // 根据页面ID更新对应导航项状态
+            if (pageId === 'home-page') {
+                document.querySelectorAll('.nav-item')[0].classList.remove('text-gray-400');
+                document.querySelectorAll('.nav-item')[0].classList.add('text-primary-800');
+            } else if (pageId === 'flight-page') {
+                document.querySelectorAll('.nav-item')[1].classList.remove('text-gray-400');
+                document.querySelectorAll('.nav-item')[1].classList.add('text-primary-800');
+            }
+        }
+    </script>
+</body>
+</html>
